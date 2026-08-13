@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#642b73">
+  <title>Happy Birthday Mst. Kusum Khatun! 🎂</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+  <div class="floating-hearts" aria-hidden="true">
+    <span>💖</span><span>✨</span><span>🌸</span><span>💫</span><span>💗</span>
+  </div>
+
+  <button class="theme-toggle" type="button" onclick="toggleTheme()" aria-label="থিম পরিবর্তন করুন">🌙</button>
+
+  <section id="hero" class="hero-section">
+    <div class="glass-card fade-in">
+      <div class="badge">Special Day Alert 🎈</div>
+      <div class="hero-emoji">🎂✨🎁</div>
+      <h1 class="glow-text">শুভ জন্মদিন</h1>
+      <h2 class="name-highlight">Mst. Kusum Khatun</h2>
+      <p class="dob">📅 ১৩ই আগস্ট, ২০০৭</p>
+      <p class="tagline">তোমার জীবন ভরে উঠুক আলো, আনন্দ আর ভালোবাসায়! ✨</p>
+
+      <div class="hero-stats">
+        <div><strong>∞</strong><span>ভালোবাসা</span></div>
+        <div><strong>365</strong><span>নতুন সুযোগ</span></div>
+        <div><strong>1</strong><span>বিশেষ মানুষ</span></div>
+      </div>
+
+      <div class="wish-by">Wished with ❤️ by <span>MH Labib</span></div>
+      <button class="btn-primary" type="button" onclick="startExperience()">
+        উৎসব শুরু করা যাক 🎉
+      </button>
+    </div>
+  </section>
+
+  <main id="middle" class="main-content hidden">
+    <div class="welcome-banner">
+      <span>🎊</span>
+      <div>
+        <strong>আজকের দিনটি শুধুই তোমার জন্য!</strong>
+        <small>প্রতিটি অপশন উপভোগ করো এবং সুন্দর স্মৃতি তৈরি করো।</small>
+      </div>
+      <span>🎊</span>
+    </div>
+
+    <div class="card container">
+      <h2 class="section-title">🕯️ কেকের মোমবাতি নেভাও</h2>
+      <p class="sub-text">প্রতিটি মোমবাতিতে ক্লিক করে নেভাও এবং স্পেশাল মেসেজ আনলক করো!</p>
+
+      <div class="cake-wrapper">
+        <div class="cake">
+          <div class="candle-container">
+            <div class="candle" role="button" tabindex="0" aria-label="প্রথম মোমবাতি"
+                 onclick="blowCandle(1)" onkeydown="handleCandleKey(event, 1)">
+              <div class="flame" id="flame1"></div>
+            </div>
+            <div class="candle" role="button" tabindex="0" aria-label="দ্বিতীয় মোমবাতি"
+                 onclick="blowCandle(2)" onkeydown="handleCandleKey(event, 2)">
+              <div class="flame" id="flame2"></div>
+            </div>
+            <div class="candle" role="button" tabindex="0" aria-label="তৃতীয় মোমবাতি"
+                 onclick="blowCandle(3)" onkeydown="handleCandleKey(event, 3)">
+              <div class="flame" id="flame3"></div>
+            </div>
+          </div>
+          <div class="layer layer-top"></div>
+          <div class="layer layer-middle"></div>
+          <div class="layer layer-bottom"></div>
+          <div class="plate"></div>
+        </div>
+      </div>
+
+      <div id="candleMessage" class="caption-box hidden-box" aria-live="polite"></div>
+      <div class="progress-dots" aria-label="মোমবাতির অগ্রগতি">
+        <span id="dot1"></span><span id="dot2"></span><span id="dot3"></span>
+      </div>
+    </div>
+
+    <div class="card container">
+      <h2 class="section-title">✨ আজকের স্পেশাল মুড</h2>
+      <p class="sub-text">আজকের অনুভূতির সঙ্গে মিলিয়ে একটি সুন্দর বার্তা বেছে নাও!</p>
+
+      <div class="mood-grid">
+        <button class="mood-card" type="button" onclick="showMood('happy', this)">
+          <span>😊</span><strong>হাসিখুশি</strong><small>আনন্দে ভরে থাকো</small>
+        </button>
+        <button class="mood-card" type="button" onclick="showMood('dream', this)">
+          <span>🌟</span><strong>স্বপ্নবাজ</strong><small>স্বপ্নগুলো পূরণ হোক</small>
+        </button>
+        <button class="mood-card" type="button" onclick="showMood('love', this)">
+          <span>💖</span><strong>ভালোবাসা</strong><small>ভালোবাসায় ঘেরা থাকো</small>
+        </button>
+        <button class="mood-card" type="button" onclick="showMood('success', this)">
+          <span>🏆</span><strong>সফলতা</strong><small>জয় হোক প্রতিটি পথে</small>
+        </button>
+      </div>
+
+      <div id="moodResult" class="caption-box hidden-box" aria-live="polite"></div>
+    </div>
+
+    <div class="card container">
+      <h2 class="section-title">🎮 বার্থডে সারপ্রাইজ গেম</h2>
+      <p class="sub-text">একটি সারপ্রাইজ বক্সে ক্লিক করে আজকের লাইফলাইন ক্যাপশন বেছে নাও!</p>
+
+      <div class="game-boxes">
+        <button class="box" type="button" onclick="openBox(1)">🎁<span>Box 1</span></button>
+        <button class="box" type="button" onclick="openBox(2)">🎁<span>Box 2</span></button>
+        <button class="box" type="button" onclick="openBox(3)">🎁<span>Box 3</span></button>
+      </div>
+
+      <div id="gameResult" class="caption-box hidden-box" aria-live="polite"></div>
+    </div>
+
+    <div class="card container">
+      <h2 class="section-title">💌 বিশেষ জন্মদিনের বার্তা</h2>
+      <div class="wishes-grid">
+        <div class="wish-card">
+          <div class="wish-icon">🌟</div>
+          <div>
+            <h3>স্বপ্ন পূরণের শুভকামনা</h3>
+            <p>"জীবনের নতুন একটি বছর শুরু হলো। তোমার প্রতিটি ইচ্ছা এবং স্বপ্ন সফল হোক। সবসময় হাসিখুশি থেকো!"</p>
+          </div>
+        </div>
+        <div class="wish-card">
+          <div class="wish-icon">🌸</div>
+          <div>
+            <h3>সুখের বার্তা</h3>
+            <p>"তোমার পথচলা যেন সবসময় আলোকময়, আনন্দময় এবং ভালোবাসায় পরিপূর্ণ থাকে।"</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn-secondary" type="button" onclick="scrollToEnding()">
+      শেষ বার্তাটি দেখো 💌
+    </button>
+  </main>
+
+  <section id="ending" class="ending-section hidden">
+    <div class="glass-card fade-in">
+      <div class="hero-emoji">💖🌈💖</div>
+      <h2 class="glow-text">চিরন্তন শুভকামনা! 💖</h2>
+      <p class="ending-text">
+        কুসুম, তোমার জীবন সুন্দর মুহূর্ত এবং রঙিন স্বপ্নে ভরে উঠুক। হাসিগুলো থাকুক চির অমলিন।
+      </p>
+      <div class="final-wish">Happy Birthday Mst. Kusum Khatun! 🎂✨</div>
+      <button class="btn-primary" type="button" onclick="triggerConfettiAgain()">
+        আবার কনফেটি ওড়াও 🎉
+      </button>
+
+      <footer>
+        <p>This web developed by <strong>MH Labib</strong></p>
+      </footer>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
